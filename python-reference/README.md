@@ -38,6 +38,27 @@ which transcribed them clean-room from CCITT-T.6 (1988) + TIFF 6.0
 (GPL-2-or-later) is used. See `../docs/provenance.md` for the full
 clean-room separation notes.
 
+## PaperPort 8–12 (ViGFk) decoder
+
+`vigfk_max2png.py` — pure-Python decoder for PaperPort 8–12 (`.max` /
+`ViGFk`, also reads `ViGEm` JPEG-tile files) image scans. Unlike
+`vigb_max2pdf.py` (PaperPort 2 / `ViGBe`, `DL` chunks), ViGFk files are
+`VZ`-chunk containers with tiled picture chunks (JPEG tiles, bilevel
+tiles, or colour planes); see [`docs/format-vigfk.md`](../docs/format-vigfk.md).
+
+```
+python vigfk_max2png.py scan.max scan2.max -o out/
+```
+
+Bilevel pages are written as PNG and JPEG pages as JPEG (both with the
+descriptor DPI embedded). Requires Pillow (for JPEG tile decoding).
+`test_vigfk_synthetic.py` generates synthetic ViGFk fixtures (bilevel
+coded/stored, JPEG, planes, multi-page) and round-trips them through
+the decoder — run it to verify an installation:
+`python test_vigfk_synthetic.py`.
+
+Licensed MIT OR Apache-2.0 (matches the Rust crate).
+
 ## Excluded from `cargo publish`
 
 `python-reference/` is listed in `Cargo.toml`'s `exclude` so this
